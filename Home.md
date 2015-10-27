@@ -1,1 +1,1 @@
-# Welcome to the openmentoring wiki!
+Welcome to the openmentoring wiki!
