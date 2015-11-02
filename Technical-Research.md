@@ -42,4 +42,6 @@
 
 ## Content Module Formats
 
+## Content Sharing
+
 ## Content Editing
