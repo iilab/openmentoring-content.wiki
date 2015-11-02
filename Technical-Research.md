@@ -35,11 +35,17 @@ CSS3 Selectors appear to be fully supported, as are Media Queries. Background/el
 
 ### Tor Browser
 
-**Javascript**
+JS is enabled by default, although NoScript is easy to enable and often used.  When JS is enabled, the following HTML5/modern browser features definitely don't work:
 
-**Linked Assets**
+* pointer events
+* WebRTC (or anything peer-to-peer)
+* Drag and drop
+* CSP 1.1 (1.0 is understood)
+* Seamless iframes
+* Any video other than H.264, WebM, or Ogg Theora
+* Service workers
 
-**State Saving**
+CSS3 Selectors appear to be fully supported, as are Media Queries. Styling appears to be fully-capable as tested by loading the [Bootstrap 3](http://www.getbootstrap.com) page and browsing the documentation. 
 
 ## Content Search
 
