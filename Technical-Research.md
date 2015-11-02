@@ -4,7 +4,7 @@
 
 ### Orweb
 
-JS is disabled by default.  When enabled, the following things definitely don't work:
+JS is disabled by default.  When enabled, the following HTML5/modern browser features definitely don't work:
 
 * pointer events
 * web notifications
