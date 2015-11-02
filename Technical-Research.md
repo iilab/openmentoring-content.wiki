@@ -1,6 +1,4 @@
-# Tor Browser Capabilities
-
-## Mobile
+## Mobile Tor Browser Capabilities
 
 ### Orweb
 
@@ -31,7 +29,7 @@ CSS3 Selectors appear to be fully supported, as are Media Queries. Background/el
 
 **State Saving**
 
-## Desktop
+## Desktop Tor Browser Capabilities
 
 ### Tor Browser
 
