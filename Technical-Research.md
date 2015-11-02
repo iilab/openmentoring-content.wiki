@@ -4,11 +4,24 @@
 
 ### Orweb
 
-**Javascript**
+JS is disabled by default.  When enabled, the following things definitely don't work:
 
-**Linked Assets**
+* pointer events
+* web notifications
+* WebRTC (or anything peer-to-peer)
+* Drag and drop
+* Clipboard access
+* Web Cryptography API
+* CSP 1.1 (1.0 is understood)
+* Seamless iframes
+* Any video other than H.264 or WebM with VP8
+* Web Audio API
+* HTML5 picture/srcset
+* Service workers
+* Content & Scheme handlers
+* **Local Storage** (Session storage works, and IndexedDB appears to be understood)
 
-**State Saving**
+CSS3 Selectors appear to be fully supported, as are Media Queries. Background/element clipping appear to have some issues, but otherwise styling appears to be fully-capable as tested by loading the [Bootstrap 3](http://www.getbootstrap.com) page and browsing the documentation. 
 
 ### Orfox
 
