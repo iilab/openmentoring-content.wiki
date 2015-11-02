@@ -44,6 +44,7 @@ JS is enabled by default, although NoScript is easy to enable and often used.  W
 * Seamless iframes
 * Any video other than H.264, WebM, or Ogg Theora
 * Service workers
+* **LocalStorage persists across windows and tabs, but resets on browser restart**
 
 CSS3 Selectors appear to be fully supported, as are Media Queries. Styling appears to be fully-capable as tested by loading the [Bootstrap 3](http://www.getbootstrap.com) page and browsing the documentation. 
 
