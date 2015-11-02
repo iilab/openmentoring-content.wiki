@@ -19,17 +19,12 @@ JS is disabled by default.  When enabled, the following HTML5/modern browser fea
 * HTML5 picture/srcset
 * Service workers
 * Content & Scheme handlers
-* **Local Storage** (Session storage works, and IndexedDB appears to be understood)
+* **Local Storage** (Session storage works appears to work though)
 
 CSS3 Selectors appear to be fully supported, as are Media Queries. Background/element clipping appear to have some issues, but otherwise styling appears to be fully-capable as tested by loading the [Bootstrap 3](http://www.getbootstrap.com) page and browsing the documentation. 
 
 ### Orfox
 
-**Javascript**
-
-**Linked Assets**
-
-**State Saving**
 
 ## Desktop Tor Browser Capabilities
 
