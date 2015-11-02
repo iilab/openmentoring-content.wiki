@@ -25,6 +25,7 @@ CSS3 Selectors appear to be fully supported, as are Media Queries. Background/el
 
 ### Orfox
 
+Direct feature tests were more difficult than in the other two browsers because of errors, but documentation and some brief usage seem to indicate that Orfox is close in capabilities to the desktop Tor browser.
 
 ## Desktop Tor Browser Capabilities
 
@@ -53,7 +54,9 @@ CSS3 Selectors appear to be fully supported, as are Media Queries. Styling appea
 * [Fuse](http://kiro.me/projects/fuse.html) - An alternative js option
 * [CSS3-based search](http://www.redotheweb.com/2013/05/15/client-side-full-text-search-in-css.html)
 
-## Saving Site Browsing History
+## Saving Site Browsing History & Offline Content
+
+None of the tested browsers offer a reliable way to persist data between browser sessions. This leaves a native app as the only way to accomplish offline content and client-side storage of content consumption information (to make it easy to see what has been read and what hasn't).
 
 ## Notifications/Alerts
 
