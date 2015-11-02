@@ -1,3 +1,5 @@
+# Background
+
 ## Mobile Tor Browser Capabilities
 
 ### Orweb
@@ -44,6 +46,8 @@ JS is enabled by default, although NoScript is easy to enable and often used.  W
 * Service workers
 
 CSS3 Selectors appear to be fully supported, as are Media Queries. Styling appears to be fully-capable as tested by loading the [Bootstrap 3](http://www.getbootstrap.com) page and browsing the documentation. 
+
+# Potential App Capabilities
 
 ## Content Search
 
