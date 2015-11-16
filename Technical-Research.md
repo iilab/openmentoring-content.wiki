@@ -44,6 +44,27 @@ JS is enabled by default, although NoScript is easy to enable and often used.  W
 
 CSS3 Selectors appear to be fully supported, as are Media Queries. Styling appears to be fully-capable as tested by loading the [Bootstrap 3](http://www.getbootstrap.com) page and browsing the documentation. 
 
+## Android Development Frameworks/Toolkits
+
+### Cordova-based Solution
+
+Supports Android 4.0.3 or above: Yes, although many frameworks depend on higher versions
+React Native: requires 4.1 or higher
+Reapp: ????
+Ionic: 4.0 or higher
+
+### NativeScript
+
+Supports Android 4.0.3 or above: No, requires 4.2 or above
+
+### Appcelerator
+
+Supports Android 4.0.3 or above: Yes, including latest version of Titanium
+
+### Fully Native Development
+
+Supports Android 4.0.3 or above: Yes
+
 # Potential App Capabilities
 
 ## Content Search
@@ -57,8 +78,6 @@ CSS3 Selectors appear to be fully supported, as are Media Queries. Styling appea
 ## Saving Site Browsing History & Offline Content
 
 None of the tested browsers offer a reliable way to persist data between browser sessions. This leaves a native app as the only way to accomplish offline content and client-side storage of content consumption information (to make it easy to see what has been read and what hasn't).
-
-## Notifications/Alerts
 
 ## Content Module Formats
 
