@@ -69,7 +69,7 @@ Supports Android 4.0.3 or above: Yes
 
 ## Content Search
 
-### Client-side Options
+### Client-side Web Options
 
 * [Lunr](http://lunrjs.com/) - Javascript-based search
 * [Fuse](http://kiro.me/projects/fuse.html) - An alternative js option
@@ -78,6 +78,10 @@ Supports Android 4.0.3 or above: Yes
 ## Saving Site Browsing History & Offline Content
 
 None of the tested browsers offer a reliable way to persist data between browser sessions. This leaves a native app as the only way to accomplish offline content and client-side storage of content consumption information (to make it easy to see what has been read and what hasn't).
+
+For Cordova apps, [this](https://github.com/phonegap/phonegap-plugin-contentsync) is a promising solution for saving content for offline use, and it even handles unzipping retrieved content.
+
+For fully-native apps, a sync adapter could be used [tutorial](https://software.intel.com/en-us/articles/handling-offline-capability-and-data-sync-in-an-android-app-part-1).
 
 ## Content Module Formats
 
