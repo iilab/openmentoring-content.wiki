@@ -8,6 +8,7 @@
  - Digital First Aid Kit (DDP)
  - Level Up (Internews)
  - Panic Button (iilab)
+ - TOTEM (Greenhost)
 
 See [Contextual Security Concept](https://docs.google.com/document/d/1k7pQbylFaBfcr62u5f1LQ0WkZxfmQ1OOMNTKDbLqozw/edit#) for more about interoperability and practical reuse of content in our sector.
 
@@ -105,3 +106,7 @@ Integration Path
 ### Panic Button
 
 To be discussed but if the Panic Button help section was rewritten to allow loading StoryPath content packs that would probably be a good thing. 
+
+### TOTEM
+
+Interop with practical tests is a strong lead.
