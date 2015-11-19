@@ -45,32 +45,6 @@ See [Contextual Security Concept](https://docs.google.com/document/d/1k7pQbylFaB
 | Digital First Aid Kit | +                | Markdown in Git                        |
 | Level Up              | --               | No content source / No repo            |
 
-## Open Mentoring Content Requirements
-
- - Git managed static content approach
- - Transifex workflow
- - Known interop path with *all* content ecosystem
-
-## Tech Options
-
-Format
- - Markdown with YAML Frontmatter in smaller chunks than StoryMaker Content Packs (to allow markdown bodies in cards)
-
-Authoring
- - Prose
-
-Publication
- - Maybe Liger content pack interop?
-
-Delivery
- - Native Android with StoryPath/Liger and different git static content publication scripts.
- - NativeScript App with StoryPath/Liger 
- - NativeScript App with StoryPath/Liger compatible approach
- - Corbova App with StoryPath/Liger
- - Corbova App with StoryPath/Liger compatible approach
-
-See [[Technical Research Wiki Page|Technical-Research]] for more about platform choice.
-
 ## Interoperability approaches
 
 ### Security in a Box.
@@ -110,3 +84,29 @@ To be discussed but if the Panic Button help section was rewritten to allow load
 ### TOTEM
 
 Interop with practical tests is a strong lead.
+
+## Open Mentoring Content Requirements
+
+ - Git managed static content approach
+ - Transifex workflow
+ - Known interop path with *all* content ecosystem
+
+## Open Mentoring Tech Options
+
+Format
+ - Markdown with YAML Frontmatter in smaller chunks than StoryMaker Content Packs (to allow markdown bodies in cards)
+
+Authoring
+ - Prose
+
+Publication
+ - Maybe Liger content pack interop?
+
+Delivery
+ - Native Android with StoryPath/Liger and different git static content publication scripts.
+ - NativeScript App with StoryPath/Liger 
+ - NativeScript App with StoryPath/Liger compatible approach
+ - Corbova App with StoryPath/Liger
+ - Corbova App with StoryPath/Liger compatible approach
+
+See [[Technical Research Wiki Page|Technical-Research]] for more about platform choice.
