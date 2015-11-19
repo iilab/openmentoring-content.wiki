@@ -13,7 +13,7 @@ See [Contextual Security Concept](https://docs.google.com/document/d/1k7pQbylFaB
 
 ## Approaches
 
- - SIAB uses Drupal and aims to publish or manage content as markdown files. Possibly evolving towards a static Markdown files. https://github.com/securityinabox/siabguide
+ - SIAB uses Drupal and aims to publish or manage content as markdown files. Possibly evolving towards a static Markdown files, possibly evolving to provide a Content API. https://github.com/securityinabox/siabguide
  - Umbrella is a native Android app, the content is generated from csv files into an asset database (probably sqlite) in the APK. https://github.com/securityfirst/Umbrella_android
  - Story Maker is an Android app using the StoryPath (formerly liger) library to load content packs stored as YAML files. There is a transifex workflow but I'm not sure about how the content is authored. https://github.com/StoryMaker/content-packs https://github.com/StoryMaker/storypath
  - EFF uses Drupal. The repo doesn't seem to have the content of the guide. https://github.com/EFForg/ssd 
