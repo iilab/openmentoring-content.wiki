@@ -85,6 +85,20 @@ For fully-native apps, a sync adapter could be used [tutorial](https://software.
 
 ## Content Module Formats
 
+See [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on format.
+
 ## Content Sharing
 
+See [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on sharing.
+
 ## Content Editing
+
+See [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on editing/authoring.
+
+## Bootstrapping 
+
+[F-Droid already supports peer to peer app sharing via Bluetooth](https://f-droid.org/forums/topic/turn-your-device-into-an-app-store/)
+ - Share F-Droid by Bluetooth
+ - Swap apps
+
+Would need creating an iilab F-Droid repo.
