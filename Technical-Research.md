@@ -89,7 +89,9 @@ See [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on format.
 
 ## Content Sharing
 
-See [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on sharing.
+Content linking (email, browser) https://github.com/Telerik-Verified-Plugins/Custom-URL-scheme
+
+Also see [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on sharing.
 
 ## Content Editing
 
