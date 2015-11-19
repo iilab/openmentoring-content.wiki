@@ -55,7 +55,7 @@ Ionic: 4.0 or higher
 
 ### NativeScript
 
-Supports Android 4.0.3 or above: No, requires 4.2 or above
+Supports Android 4.0.3 or above: Not currently(requires 4.2 or above). FAQ says _Support for lower version of Android and Windows are coming soon. See our roadmap. Also see [this issue](https://github.com/NativeScript/NativeScript/issues/453#issuecomment-158030391)_ 
 
 ### Appcelerator
 
