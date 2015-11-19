@@ -98,7 +98,7 @@ See [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on editing
 ## Bootstrapping 
 
 [F-Droid already supports peer to peer app sharing via Bluetooth](https://f-droid.org/forums/topic/turn-your-device-into-an-app-store/)
- - Share F-Droid by Bluetooth
+ - Share F-Droid by NFC/Bluetooth
  - Swap apps
 
 Would need creating an iilab F-Droid repo.
