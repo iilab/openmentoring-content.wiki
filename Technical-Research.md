@@ -85,7 +85,8 @@ For fully-native apps, a sync adapter could be used [tutorial](https://software.
 
 ## Content Module Formats
 
-See [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on format.
+See [the Content Model documentation](https://github.com/iilab/openmentoring-content/blob/master/MODEL.md) for more about the content structure and metadata.
+Also see [[Content Ecosystem wiki page|Content-Ecosystem]] for suggestions on format.
 
 ## Content Sharing
 
