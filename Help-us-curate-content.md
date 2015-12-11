@@ -3,6 +3,9 @@ In order to contribute to the content the overall process is:
  - Make modifications to the content, or add new content on your own copy (on the "Fork").
  - Make a request to include your changes (what is called a "Pull Request").
 
+If you have big plans for changing the content, adding new topics or changing units significantly, you might want to get in touch with us at contact@iilab.org in order to discuss the changes before you put a lot of work into it.
+
+Also please consult on [contribution guidelines](https://github.com/iilab/openmentoring-content/blob/master/CONTRIBUTING.md) for more information about what type of content is of interest and how we make decisions about including new content or accepting modifications.
 ## How to do this?
 
 ### Create a copy of the content (Fork)
@@ -28,4 +31,15 @@ There are several approaches. The simplest is to follow these steps.
 At this stage your modifications only exist in your copy.
 
 ### Make a request to include your changes
+
+Once you've created you changes, you can request to include them in the Open Mentoring platform and mobile app.
+
+ - Go back to github and your own copy of the openmentoring-content repo.
+ - Click on the New Pull Request button.
+ - Review your changes and if you are satisfied with them, click on "Create pull Request"
+ - Please describe your changes and **explain why you are submitting them** and **what you think they are contributing to the readers**.
+ - When you have explained your changes, click on the Create Pull Request button.
+
+We will be notified of your changes and we will discuss them with you on the Pull Request. You should receive emails when we comment, accept or refuse your proposed changes.
+
 
