@@ -42,4 +42,6 @@ Once you've created you changes, you can request to include them in the Open Men
 
 We will be notified of your changes and we will discuss them with you on the Pull Request. You should receive emails when we comment, accept or refuse your proposed changes.
 
+## How to update your fork
+
 
