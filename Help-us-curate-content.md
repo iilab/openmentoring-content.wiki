@@ -34,7 +34,7 @@ At this stage your modifications only exist in your copy.
 
 Once you've created you changes, you can request to include them in the Open Mentoring platform and mobile app.
 
- - Go back to github and your own copy of the openmentoring-content repo.
+ - Go back to github and your own copy of the openmentoring-content repo. (Go to the Github home page and on the left you should see a list of your repositories).
  - Click on the New Pull Request button.
  - Review your changes and if you are satisfied with them, click on "Create pull Request"
  - Please describe your changes and **explain why you are submitting them** and **what you think they are contributing to the readers**.
