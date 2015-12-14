@@ -22,7 +22,7 @@ Github will make a copy of the repository, this is now your own version which yo
 
 There are several approaches. The simplest is to follow these steps.
  - Go to https://admin.panicbutton.io
- - (The first time you need to authorize your github account) 
+ - (Only on the first time you will need to authorize your github account) 
     - Click "Authorize on Github" 
     - Confirm the Autorization on Github.
  - Navigate to the content you would like to modify in your copy (Fork).
