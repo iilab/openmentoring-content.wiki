@@ -1,1 +1,54 @@
 # How Panic Button is doing it
+
+# Git repositories: 
+## 1. (panicbutton.io)[https://github.com/PanicInitiative/panicbutton.io] (jekyll site)
+## 2. (PanicButton)[https://github.com/PanicInitiative/PanicButton] (Android app) 
+
+# Panicbutton.io Transifex Workflow
+
+## Markdown source
+
+The markdown files in the panicbutton.io Jekyll site's _posts directory serve as the source files for the translation process. Authors use (Prose)[https://admin.panicbutton.io/] to edit the markdown source files, in English, triggering a rebuild of the site on updating a markdown post. 
+
+## Markdown -> JSON conversion
+
+Because the markdown files for panicbutton.io contain extensive amounts of yaml front matter, it is necessary to convert the files to JSON prior to sending them to Transifex. Transifex does not handle the mixed yaml/markdown source well. A push to the panicbutton.io repository triggers travis.yaml function, **tx_md2jsonKV**, that converts all markdown files in _posts into JSON files comprising key-value pairs. **tx_md2jsonKV** builds these new JSON files in the _locales directory. 
+
+## Transifex configuration
+
+Transifex is hooked into panicbutton.io's root in a .tx folder that contains the [Transifex config file](http://docs.transifex.com/client/config/) (.tx/config). The config file alerts the Transifex client to files in the repository that are subject to translation in Transifex; dictates the naming convention for the returned, translated files; and sets the file format (here, Key-Value JSON). 
+
+## JSON -> Transifex: Registering a change
+
+If the newly built JSON files (in _locales, from **tx_md2jsonKV**) differ from the ones that they replace, [TXGH](https://github.com/transifex/txgh), a Sinatra-based transifex-github integration/server, registers this change to the files in _locales. It updates Transifex to show that each language's repository is no longer 100% translated. This cues translators to update each language's translations. 
+
+## Transifex: Returning updated files to repository
+
+When a translator completes a language's translation, and the Transifex repository registers 100% completion, TXGH pushes the newly translated JSON files into panicbutton.io's git repository at _locales/\<lang\>/, overwriting the files that exist in this repository (the old translations). 
+
+This push triggers another function in travis.yaml, **tx_jsonKV2md**, which converts the JSON files in _locales/\<lang\>/ back into markdown. The new markdown files are placed in _posts/\<lang\>/, replacing the markdown files from the previous round of translations. 
+
+## Pushing Markdown files to Android Panic Button App
+
+On each push to the panicbutton.io dev branch, another travis.yaml function, **OC_md2JSON**, is triggered, git cloning the PanicButton application's JSON repository, /src/main/assets. The function then converts all of the markdown files in _posts/ (including all files in the _posts/\<lang\> directories) into JSON. These files are named **mobile_\<lang\>.json**. 
+
+In this conversion process, there is one JSON file for each language, with each master JSON file containing yaml front-matter and content of that language's markdown files. Each item of yaml front-matter represents a new key, and the markdown content also comprises one key. For example, if the folder _posts/fr/ has ten markdown files, the resulting JSON file, **mobile_fr.json**, will comprise all ten of the markdown files, each broken down into its yaml and markdown key-value pairs. 
+
+Upon creation, the files are copied into the newly cloned PanicButton App directory, over-writing the now-outdated, equivalently-named files. 
+
+The function in travis.yaml then performs, in the cloned PanicButton App directory, <code>git add -A && git commit -m "Updating translations to the PanicButton Application" && git push origin dev</code>. If the newly created JSON files, mobile_\<lang\>.json, differ from the previous versions (ie if the git push that triggered the function represents an updated translation, then the changes will be committed and pushed to the PanicButton Android Application's repository, triggering a rebuild of the app. If the JSON files, mobile_\<lang\>.json, have note changed, then the cloned directory will not register any change on <code>git add -A</code>, and so the <code>git commit && git push origin dev</code> will fail without triggering an error. 
+
+# Panic Button Android App Additional Transifex workflow
+
+## Strings.XML
+
+In addition to the translation process outlined above, as the final step of the **panicbutton.io** Transifex translation process, the PanicButton Android app contains an additional Transifex workflow. The app has additional translatable material in its /src/main/res/values/strings.xml file. 
+
+The Transifex .tx config file has a second config section that addresses the format and source of the strings.xml file. 
+
+A TXGH integration in the PanicButton app repository will register a pushed change in the strings.xml file, updating strings.xml in the Transifex repository to show that the file is no longer a complete translation and alerting translators that an update to the translation is necessary. 
+
+Upon completion of the translation, TXGH will return the translated files to the PanicButton repository, placing them in the directories **/src/main/res/values-\<lang\>**, with each language's file named **strings.xml**. Existing translations in each of these directories will be overwritten by this action from TXGH. 
+
+
+
