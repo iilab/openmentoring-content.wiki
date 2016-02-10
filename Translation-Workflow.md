@@ -22,7 +22,7 @@ Transifex is hooked into panicbutton.io's root in a .tx folder that contains the
 
 If the newly built JSON files (in _locales, from **tx_md2jsonKV.sh**) differ from the ones that they replace, [TXGH](https://github.com/transifex/txgh), a Sinatra-based transifex-github integration/server, registers this change to the files in _locales. It updates Transifex to show that each language's repository is no longer 100% translated. This cues translators to update each language's translations. 
 
-## Transifex: Returning updated files to repository
+## Transifex: Returning translated files to repository
 
 When a translator completes a language's translation, and the Transifex repository registers 100% completion, TXGH pushes the newly translated JSON files into panicbutton.io's git repository at _locales/\<lang\>/, overwriting the files that exist in this repository (the old translations). 
 
@@ -30,7 +30,7 @@ This push triggers another bash script prompted by travis.yaml, **tx_jsonKV2md.s
 
 ## Pushing Markdown files to Android Panic Button App
 
-On each push to the panicbutton.io dev branch, another travis.yaml-triggered bash script, **OC_md2JSON.sh**, runs. This script <code>git clones</code> the PanicButton application's JSON repository, /src/main/assets. The script then converts all of the markdown files in _posts/ (including all files in the _posts/\<lang\> directories) into JSON. These files are named **mobile_\<lang\>.json**. 
+On each push to the panicbutton.io dev branch, another travis.yaml-triggered bash script, **OC_md2JSON.sh**, runs. This script <code>git clones</code> the PanicButton application's JSON repository, /src/main/assets. The script then converts all of the markdown files in \_posts/ (including all files in the \_posts/\<lang\> directories) into JSON. These files are named **mobile\_\<lang\>.json**. 
 
 In this conversion process, there is one JSON file for each language, with each master JSON file containing yaml front-matter and content of that language's markdown files. Each item of yaml front-matter represents a new key, and the markdown content also comprises one key. For example, if the folder _posts/fr/ has ten markdown files, the resulting JSON file, **mobile_fr.json**, will comprise all ten of the markdown files, each broken down into its yaml and markdown key-value pairs. 
 
@@ -40,9 +40,9 @@ After running **OC_md2JSON.sh** conversion script,  travis.yaml performs, in the
 
 # Panic Button Android App Additional Transifex workflow
 
-## Strings.XML
+## strings.XML
 
-In addition to the translation process outlined above, as the final step of the **panicbutton.io** Transifex translation process, the PanicButton Android app contains an additional Transifex workflow. The app has additional translatable material in its **/src/main/res/values/strings.xml** file. 
+The PanicButton Android app contains an additional Transifex workflow. The app has translatable material independent of the panicbutton.io source files in the **/src/main/res/values/strings.xml** file. 
 
 Thus, the PanicButton Android Application repository also houses a .tx folder with its own config file, which dictates the translation source, resulting file names, and format for **strings.xml**.
 
