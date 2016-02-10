@@ -10,6 +10,8 @@
 
 The markdown files in the panicbutton.io Jekyll site's _posts directory serve as the source files for the translation process. Authors use [Prose](https://admin.panicbutton.io/) to edit the markdown source files, in English, triggering a rebuild of the site on update of a markdown post. 
 
+Files that move from the panicbutton.io repository to the PanicButton Android app through the Transifex translation process are located in _posts/mobile and _posts/help. These relevant markdown files contain the yaml "categories" assignment "mobile" or "help". These files are specified in the **.tx/config** file via two project-resource definitions. 
+
 ## Markdown -> JSON conversion
 
 Because the markdown files for panicbutton.io contain extensive amounts of yaml front matter, it is necessary to convert the files to JSON prior to sending them to Transifex. Transifex does not handle the mixed yaml/markdown source well. A push to the panicbutton.io repository triggers travis.yaml to launch the bash script, **tx_md2jsonKV.sh**, which converts all markdown files in _posts into JSON files comprising key-value pairs. **tx_md2jsonKV.sh** builds these new JSON files in the _locales directory. 
