@@ -1,14 +1,14 @@
 # How Panic Button is doing it
 
 # Git repositories: 
-## 1. (panicbutton.io)[https://github.com/PanicInitiative/panicbutton.io] (jekyll site)
-## 2. (PanicButton)[https://github.com/PanicInitiative/PanicButton] (Android app) 
+## 1. [panicbutton.io](https://github.com/PanicInitiative/panicbutton.io) (jekyll site)
+## 2. [PanicButton](https://github.com/PanicInitiative/PanicButton) (Android app) 
 
 # Panicbutton.io Transifex Workflow
 
 ## Markdown source
 
-The markdown files in the panicbutton.io Jekyll site's _posts directory serve as the source files for the translation process. Authors use (Prose)[https://admin.panicbutton.io/] to edit the markdown source files, in English, triggering a rebuild of the site on update of a markdown post. 
+The markdown files in the panicbutton.io Jekyll site's _posts directory serve as the source files for the translation process. Authors use [Prose](https://admin.panicbutton.io/) to edit the markdown source files, in English, triggering a rebuild of the site on update of a markdown post. 
 
 ## Markdown -> JSON conversion
 
