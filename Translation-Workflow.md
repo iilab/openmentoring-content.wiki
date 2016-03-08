@@ -16,7 +16,7 @@ Files that move from the panicbutton.io repository to the PanicButton Android ap
 
 ## Markdown -> JSON Key-Value Pair conversion
 
-**[Status: script completed in panicbutton.io/_locales/lib/tx_md2jsonKV.py]**
+**[Status: script completed in [panicbutton.io/_locales/lib/tx_md2jsonKV.py](https://github.com/naturalshine/panicbutton.io/blob/contentascode/_locales/lib/tx_md2jsonKV.py)]**
 
 Because the markdown files for panicbutton.io contain extensive amounts of yaml front matter, it is necessary to convert the files to JSON prior to sending them to Transifex. Transifex does not handle the mixed yaml/markdown source well. A push to the panicbutton.io repository triggers travis.yaml to launch the bash script, **tx_md2jsonKV.py**, which converts all markdown files in _posts into JSON Key-Value pairs comprising key-value pairs. **tx_md2jsonKV.py** builds these new JSON Key-Value files in the _locales directory. 
 
@@ -36,7 +36,7 @@ If the newly built JSON Key-Value files (in _locales, from **tx_md2jsonKV.py**) 
 
 ## Transifex: Returning translated files to repository
 
-**[Status: TXGH integration TODO, script completed in panicbutton.io repo: _locales/lib/tx_jsonKV2md.py ]**
+**[Status: TXGH integration TODO, script completed in panicbutton.io repo: [_locales/lib/tx_jsonKV2md.py](https://github.com/naturalshine/panicbutton.io/blob/contentascode/_locales/lib/tx_jsonKV2md.py) ]**
 
 When a translator completes a language's translation, and the Transifex repository registers 100% completion, TXGH pushes the newly translated JSON Key-Value files into panicbutton.io's git repository at _locales/\<lang\>/, overwriting the files that exist in this repository (the old translations). 
 
