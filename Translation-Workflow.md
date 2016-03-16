@@ -22,6 +22,46 @@ Because the markdown files for panicbutton.io contain extensive amounts of yaml 
 
 In this conversion process, there is one JSON file for each language, with each master JSON file containing yaml front-matter and content of that language's markdown files. Each item of yaml front-matter represents a new key, and the markdown content also comprises one key, "content". For example, if the folder _posts/mobile/ has ten markdown files, the resulting JSON file, **mobile.json**, will comprise all ten of the markdown files, each broken down into its yaml and markdown key-value pairs. 
 
+### tx_md2jsonKV.py documentation
+
+To run `tx_md2jsonKV.py`, navigate into `_locales/lib` and `python tx_md2jsonKV.py`. Dependencies: JQ. 
+
+`tx_md2jsonKV.py` follows several steps, progressing as follows: 
+
+1. All translated markdown files, when returned from Transifex are contained in language-specific directories within the `_posts` directory. Because we only want to translate the *English* language files within `_posts`, we must exclude directories of translated files from the JSON KV generation process. `tx_md2jsonKV.py` first creates an array of the existing language directories, taken from `config.py`. 
+
+*Note: The language array in `config.py` is, at present, manually populated. In the future, it should be populated using some type of link to the panicbutton.io Transifex interface, which lists all available languages for translation. This is to be addressed in future iterations of the script.*
+
+2. Next, `tx_md2jsonKV.py` walks through all directories in `_posts` not containing translated content, performing the following steps on each file: 
+
+2.1. First, `tx_md2jsonKV.py` locates the second "---" YAML demarcation, splitting the markdown "content" of the file from the YAML front-matter. The script writes the markdown text to `_locales/lib/temp/{FILENAME}.md.txt`
+
+2.2 Next, the script opens the original markdown file again, this time to harvest the YAML front-matter. The script takes everything *above* the second "---" YAML demarcation. The script assigns each piece of YAML front matter a unique key, which will be used to retain the original order of the YAML front-matter at the close of the Transifex process. This key also serves as an ID that allows for easy replacement of the original, untranslated YAML front-matter by the returned, translated JSON content. 
+
+The key is attached at the beginning of each front-matter item, using the formation `K{NUM}-{FRONTMATTERITEM}`. 
+
+Each file's YAML front matter, with the appended key, is written to the directory `_locales/lib/temp/{FILENAME}.md.yml`. 
+
+2.3. Each YAML file in `_locales/lib/temp/{FILENAME}.md.yml` is opened. The YAML front-matter, complete with its keys assigned in `Step 2.2` is converted into JSON using the module `yaml2json.py`, imported into `tx_md2jsonKV.py`. The resulting JSON file is written to `_locales/lib/temp/{FILENAME}.md.json.orig`. 
+
+2.4 Next, each `.json.orig` file in `_locales/lib/temp/{FILENAME}.md.json.orig` is fed into the script `pre-tx-push.jq`. This script uses JQ, a highly efficient command-line JSON processor. 
+
+First, the JQ file imports white-listed YAML keys, contained in the file `jqconfig.json`. These keys have been added because they are assigned to translatable content in the markdown files. The `jqconfig.json` file is manually generated, and it is a **TODO** to make the file accessible to content editors/site administrators without full backend access, and to automate the process of populating the `jqconfig.json` file accordingly. 
+
+`jqconfig.json` specifies `keys` and `subkeys`. `keys` are YAML front-matter items that are paired directly with translatable content. `subkeys` contain arrays of keys, some of which are linked to translatable content. 
+
+`pre-tx-push.jq` first cycles through each of the keys. If a key is linked to a top-level YAML item, it creates a new JSON KV pair. The key is `{FILENAME}---{KEYNAME}` and the value is the content of that key. 
+
+Next, `pre-tx-push.jq` cycles through each of the subkeys. If the subkey's arrays contain translatable keys, then the script performs a similar key processing step as above, except this time, all subkeys are included in the resulting JSON key, such that `{FILENAME}---{SUBKEY-1}---{SUBKEY-2}...---{SUBKEYN}---{KEYNAME}` and the value is content of the key buried inside of the subkeys. 
+
+The resulting, flat JSON KV array for each `.json.orig` file is written to `_locales/lib/temp/` as `{FILENAME}.md.json.tmp`.
+
+2.5 Next, each `.txt` file in `_locales/lib/temp/{FILENAME}.md.txt` is opened, and its contents stored as a JSON KV pair, with the key following the format `{FILENAME}---content`. This new JSON KV pair is appended to the JSON in the corresponding `_locales/lib/temp/{FILENAME}.json.tmp` file. The resulting JSON is written as `_locales/lib/temp/{FILENAME}.json`. 
+
+3. Next, the contents of the `_locales/lib/temp/{FILENAME}.json` files are combined into a single file, the above-mentioned `tx_mdtoJSON.en.json`. This is the file that is fed into Transifex in order to spark the translation processes. 
+
+Although Transifex accepts nested JSON, per their [documentation](http://docs.transifex.com/formats/json/), we have opted to create a flat JSON KV file in this manner in order to retain more control over the assignment of content keys, which must work with our very specific translation process. 
+
 ## Transifex configuration
 
 **[Status: .tx config creation in progress]**
